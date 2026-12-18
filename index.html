@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173b35">
+<title>OET Word Box</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#172b27;--muted:#687873;--green:#176b55;--green2:#e4f3ed;--line:#dce6e1;--red:#b43b36;--redbg:#fff0ef;--gold:#8a6418}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#173b35;color:white;padding:18px 18px 16px;position:sticky;top:0;z-index:3}
+.head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:21px;margin:0;font-weight:750;letter-spacing:-.4px}.sub{font-size:12px;color:#c7ded5;margin-top:3px}
+main{max-width:760px;margin:0 auto;padding:18px 15px 40px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+select,.smallbtn{border:1px solid var(--line);background:white;border-radius:11px;padding:10px 12px;font-size:14px;color:var(--ink)}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:8px 2px}
+.track{height:7px;background:#dfe9e4;border-radius:9px;overflow:hidden;margin-bottom:18px}.fill{height:100%;background:var(--green);width:0;transition:width .2s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 5px 18px #1b44300b}
+.kicker{font-size:12px;font-weight:750;color:var(--green);text-transform:uppercase;letter-spacing:.7px}
+.prompt{font-size:21px;line-height:1.35;font-weight:720;margin:9px 0 6px;letter-spacing:-.3px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 16px}
+.label{font-size:12px;color:var(--muted);font-weight:700;margin:16px 0 8px}
+.answer{min-height:66px;border:1.5px dashed #b8cbc2;border-radius:13px;padding:9px;display:flex;gap:7px;flex-wrap:wrap;align-content:flex-start}
+.word{border:1px solid #cbd9d2;background:#fff;border-radius:10px;padding:10px 12px;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.word:active{transform:scale(.97)}.word.used{opacity:.35;pointer-events:none}.answer .word{background:var(--green2);border-color:#b9ddce}
+.bank{display:flex;gap:8px;flex-wrap:wrap;min-height:48px}
+.actions{display:grid;grid-template-columns:1fr 1.3fr;gap:9px;margin-top:17px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.primary,.secondary,.quiet{border:0;border-radius:12px;padding:13px 14px;font-size:15px;font-weight:700}
+.primary{background:var(--green);color:white}.secondary{background:#e9efec;color:var(--ink)}.quiet{background:transparent;color:var(--muted);padding:9px}
+.feedback{margin-top:13px;border-radius:12px;padding:12px 13px;font-size:14px;line-height:1.45;display:none}
+.feedback.good{display:block;background:var(--green2);color:#14543f}.feedback.bad{display:block;background:var(--redbg);color:#8d2c28}
+.translation{font-size:14px;color:var(--muted);margin-top:13px;display:none}.translation.show{display:block}
+.bottom{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:8px}
+.nav{display:flex;gap:8px}.nav button{border:1px solid var(--line);background:white;border-radius:11px;padding:10px 13px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:15px 2px}
+.summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.pill{font-size:12px;background:#edf2ef;border-radius:99px;padding:6px 10px;color:#52645d}
+@media(max-width:420px){.prompt{font-size:19px}.card{padding:16px}.word{padding:10px 11px;font-size:15px}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="OET Word Box">
+<link rel="apple-touch-icon" href="./icon-192.png">
+\n</head>
+<body>
+<header><div class="head"><div><h1>OET Word Box</h1><div class="sub">Medicine · Build the sentence, one word at a time</div></div><div style="font-size:25px">✦</div></div></header>
+<main>
+<div class="toolbar">
+<select id="category" aria-label="Category">
+<option value="all">All categories</option>
+<option value="Opening">Opening</option><option value="Empathy">Empathy & reassurance</option>
+<option value="History">History taking</option><option value="Explanation">Explaining</option>
+<option value="Advice">Giving advice</option><option value="Closing">Closing</option><option value="Shingles · Doctor">Shingles · Doctor</option><option value="Poor appetite · Doctor">Poor appetite · Doctor</option><option value="Epigastric pain · Doctor">Epigastric pain · Doctor</option><option value="Eczema · Doctor">Eczema · Doctor</option><option value="Asthma · Doctor">Asthma · Doctor</option><option value="Chickenpox · Doctor">Chickenpox · Doctor</option>
+</select>
+<select id="mode" aria-label="Practice mode"><option value="all">All sentences</option><option value="wrong">Review mistakes</option><option value="unseen">Not yet correct</option></select>
+</div>
+<div class="stats"><span id="counter">1 / 30</span><span id="score">Correct: 0 · Attempts: 0</span></div>
+<div class="track"><div class="fill" id="progress"></div></div>
+<section class="card">
+<div class="kicker" id="catLabel">Opening</div>
+<div class="prompt" id="prompt">Put the words in the correct order.</div>
+<p class="hint" id="hint">한국어 뜻을 보고 영어 문장을 완성하세요.</p>
+<div class="label">YOUR SENTENCE</div>
+<div class="answer" id="answer" aria-label="Your answer"></div>
+<div class="label">WORD BOX · Tap each word</div>
+<div class="bank" id="bank"></div>
+<div class="feedback" id="feedback" role="status"></div>
+<div class="translation" id="translation"></div>
+<div class="actions">
+<button class="secondary" id="reset">Reset</button><button class="primary" id="check">Check answer</button>
+</div>
+<div class="bottom">
+<button class="quiet" id="showHint">Show hint</button>
+<div class="nav"><button id="prev">← Back</button><button id="next">Next →</button></div>
+</div>
+</section>
+<div class="summary"><span class="pill">Progress saved on this device</span><span class="pill">Works offline</span><span class="pill">No account needed</span></div>
+<p class="note">Tip: Say the completed sentence aloud after checking it. Your practice history is stored locally in this browser. Use “Review mistakes” to repeat sentences you missed.</p>
+</main>
+<script>
+const items = [
+["Opening","Good morning. I'm Dr. Kim. How can I help you today?","안녕하세요. 저는 김 의사입니다. 오늘 어떻게 도와드릴까요?"],
+["Opening","Could you tell me a little more about what's been bothering you?","어떤 점이 불편하신지 조금 더 말씀해 주시겠어요?"],
+["Opening","I'd like to ask you a few questions to understand your condition better.","상태를 더 잘 파악하기 위해 몇 가지 질문을 드리겠습니다."],
+["Opening","When did you first notice these symptoms?","이런 증상을 처음 느끼신 게 언제인가요?"],
+["Opening","How have you been feeling since then?","그 이후로 어떻게 지내셨나요?"],
+["Empathy","I'm sorry to hear that. It sounds very uncomfortable.","그런 일이 있으셨다니 안타깝습니다. 많이 불편하시겠어요."],
+["Empathy","I understand why you're worried.","왜 걱정하시는지 이해합니다."],
+["Empathy","That's a good question, and I'm glad you brought it up.","좋은 질문입니다. 말씀해 주셔서 다행입니다."],
+["Empathy","Please don't be too concerned. I'll explain what's happening.","너무 걱정하지 마세요. 어떤 상황인지 설명해 드리겠습니다."],
+["Empathy","I can see this has been causing you a lot of stress.","이 문제로 스트레스를 많이 받으셨다는 것을 알겠습니다."],
+["History","Have you noticed anything that makes the symptoms worse?","증상을 악화시키는 것이 있나요?"],
+["History","Have you had any similar problems in the past?","과거에도 비슷한 문제가 있었나요?"],
+["History","Are you taking any medication at the moment?","현재 복용 중인 약이 있나요?"],
+["History","Have you noticed any other symptoms?","다른 증상도 있으셨나요?"],
+["History","Is there anything in particular that you're concerned about?","특별히 걱정되는 부분이 있으신가요?"],
+["Explanation","Based on your symptoms and the examination, I think you have...","증상과 진찰 결과를 바탕으로 볼 때, ...인 것 같습니다."],
+["Explanation","Let me explain what this condition means.","이 질환이 무엇을 의미하는지 설명해 드리겠습니다."],
+["Explanation","This is usually caused by a virus.","이것은 대개 바이러스에 의해 발생합니다."],
+["Explanation","The good news is that this condition is usually not serious.","다행히 이 질환은 대개 심각하지 않습니다."],
+["Explanation","In most cases, the symptoms improve on their own.","대부분의 경우 증상은 저절로 호전됩니다."],
+["Advice","There are a few things you can do to help yourself.","스스로 증상을 완화하기 위해 할 수 있는 몇 가지 방법이 있습니다."],
+["Advice","I recommend that you get plenty of rest and drink enough fluids.","충분히 쉬고 수분을 충분히 섭취하시길 권합니다."],
+["Advice","You can take paracetamol if you have pain or a fever.","통증이나 열이 있으면 파라세타몰을 복용할 수 있습니다."],
+["Advice","Try to avoid doing anything that makes your symptoms worse.","증상을 악화시키는 행동은 피하도록 하세요."],
+["Advice","If your symptoms get worse, please come back and see me.","증상이 악화되면 다시 내원해 주세요."],
+["Closing","Does that make sense so far?","여기까지 설명이 이해되시나요?"],
+["Closing","Is there anything you'd like me to go over again?","다시 설명해 드렸으면 하는 부분이 있나요?"],
+["Closing","Do you have any other questions or concerns?","다른 질문이나 걱정되는 점이 있으신가요?"],
+["Closing","Let me summarise the main points before you go.","가시기 전에 중요한 내용을 요약해 드리겠습니다."],
+["Closing","Thank you for coming in today. Take care, and I'll see you if you need us.","오늘 내원해 주셔서 감사합니다. 몸조리 잘하시고 필요하면 다시 뵙겠습니다."],
+["Shingles · Doctor","Good morning. Please have a seat. I'm Dr. Kim. How can I help you today?","안녕하세요. 앉으세요. 저는 김 의사입니다. 오늘 어떻게 도와드릴까요?"],
+["Shingles · Doctor","I'm sorry to hear that. Let me ask you a few questions first.","그런 일이 있으셨다니 안타깝습니다. 먼저 몇 가지 질문을 드리겠습니다."],
+["Shingles · Doctor","Could you describe the rash for me?","발진이 어떤 모양인지 설명해 주시겠어요?"],
+["Shingles · Doctor","Have you noticed any similar rash anywhere else on your body?","몸의 다른 부위에도 비슷한 발진이 있나요?"],
+["Shingles · Doctor","Have you had a fever or any other symptoms recently?","최근에 열이나 다른 증상이 있었나요?"],
+["Shingles · Doctor","And have you had chickenpox before?","그리고 이전에 수두를 앓은 적이 있으신가요?"],
+["Shingles · Doctor","I've examined you, and I believe you have a mild case of shingles.","진찰 결과, 경미한 대상포진으로 생각됩니다."],
+["Shingles · Doctor","I understand that the name may sound worrying, but please don't be too concerned.","병명 때문에 걱정되실 수 있지만 너무 염려하지 마세요."],
+["Shingles · Doctor","Shingles is caused by the same virus that causes chickenpox.","대상포진은 수두를 일으키는 것과 같은 바이러스 때문에 발생합니다."],
+["Shingles · Doctor","After you recover from chickenpox, the virus can stay inactive in your body for many years.","수두에서 회복된 후에도 바이러스는 수년간 몸속에 비활성 상태로 남아 있을 수 있습니다."],
+["Shingles · Doctor","Sometimes, it becomes active again and causes this kind of rash.","때때로 바이러스가 다시 활성화되어 이런 발진을 일으킵니다."],
+["Shingles · Doctor","Your recent cold may have temporarily weakened your immune system.","최근 감기로 인해 일시적으로 면역력이 약해졌을 수 있습니다."],
+["Shingles · Doctor","This doesn't mean there's anything seriously wrong with your health.","그렇다고 건강에 심각한 문제가 있다는 뜻은 아닙니다."],
+["Shingles · Doctor","In most cases, shingles affects only one area of the body, usually on one side.","대부분의 경우 대상포진은 몸의 한쪽 특정 부위에만 생깁니다."],
+["Shingles · Doctor","Your rash is quite localised, which is reassuring.","발진이 한 부위에 국한되어 있어 안심할 만합니다."],
+["Shingles · Doctor","It is unlikely to spread all over your body.","몸 전체로 퍼질 가능성은 낮습니다."],
+["Shingles · Doctor","Usually, the rash clears up on its own over a few weeks.","발진은 대개 몇 주에 걸쳐 저절로 사라집니다."],
+["Shingles · Doctor","The blisters will gradually dry up and heal.","물집은 점차 마르고 아물 것입니다."],
+["Shingles · Doctor","We can use a soothing cream to help reduce the itching.","가려움증을 줄이기 위해 진정 크림을 사용할 수 있습니다."],
+["Shingles · Doctor","If the pain becomes troublesome, you can take a simple painkiller, such as paracetamol.","통증이 불편할 정도라면 파라세타몰 같은 일반 진통제를 복용할 수 있습니다."],
+["Shingles · Doctor","Try not to scratch or touch the blisters, as this may irritate the skin.","피부를 자극할 수 있으니 물집을 긁거나 만지지 마세요."],
+["Shingles · Doctor","Keep the affected area clean and dry, and wear loose clothing.","환부를 깨끗하고 건조하게 유지하고 헐렁한 옷을 입으세요."],
+["Shingles · Doctor","Shingles itself cannot be passed on to someone else.","대상포진 자체가 다른 사람에게 전염되는 것은 아닙니다."],
+["Shingles · Doctor","The virus from the blisters can cause chickenpox in people who have never had it or haven't been vaccinated.","물집의 바이러스는 수두를 앓은 적이 없거나 예방접종을 하지 않은 사람에게 수두를 일으킬 수 있습니다."],
+["Shingles · Doctor","It's best to keep the rash covered and avoid direct contact with the blisters.","발진 부위를 덮고 물집과 직접 접촉하지 않는 것이 좋습니다."],
+["Shingles · Doctor","If the rash spreads, the pain gets worse, or these simple measures don't help, please come back and see me.","발진이 퍼지거나 통증이 심해지거나 이런 간단한 방법으로 호전되지 않으면 다시 내원해 주세요."],
+["Shingles · Doctor","If you develop a fever or feel generally unwell, let us know.","열이 나거나 전반적으로 몸이 좋지 않으면 알려주세요."],
+["Shingles · Doctor","Based on your examination, this appears to be a mild case of shingles.","진찰 결과 경미한 대상포진으로 보입니다."],
+["Shingles · Doctor","It doesn't suggest that you have any other serious illness.","다른 심각한 질환이 있다는 징후는 아닙니다."],
+["Shingles · Doctor","Do you have any other questions or concerns?","다른 질문이나 걱정되는 점이 있으신가요?"],
+["Shingles · Doctor","Please come back if your symptoms get worse. Take care.","증상이 악화되면 다시 내원해 주세요. 몸조리 잘하세요."]
+,
+["Poor appetite · Doctor","I'd like to ask you a few questions about your son's eating habits.","아이의 식습관에 대해 몇 가지 질문드리겠습니다."],
+["Poor appetite · Doctor","Could you tell me what he usually eats and drinks during the day?","아이가 하루 동안 보통 무엇을 먹고 마시는지 말씀해 주시겠어요?"],
+["Poor appetite · Doctor","Does he seem active and well, or have you noticed any changes in his behaviour?","아이가 활발하고 건강해 보이나요, 아니면 행동에 변화가 있었나요?"],
+["Poor appetite · Doctor","Has he lost any weight, or has his weight remained stable?","체중이 줄었나요, 아니면 그대로 유지되고 있나요?"],
+["Poor appetite · Doctor","From what I can see, his weight and height are within the normal range for his age.","제가 보기에는 아이의 체중과 키가 나이에 맞는 정상 범위에 있습니다."],
+["Poor appetite · Doctor","Food refusal is quite common at this age.","이 나이에는 음식을 거부하는 일이 꽤 흔합니다."],
+["Poor appetite · Doctor","Children need less food when they are not going through a period of rapid growth.","아이들은 급격히 성장하는 시기가 아닐 때 음식 섭취량이 줄어들 수 있습니다."],
+["Poor appetite · Doctor","He may be filling up on milk and sugary drinks, which can reduce his appetite for food.","우유와 단 음료를 많이 마셔서 배가 차기 때문에 음식에 대한 식욕이 줄어들 수 있습니다."],
+["Poor appetite · Doctor","I would recommend gradually reducing the amount of milk and sugary drinks he has.","우유와 단 음료를 마시는 양을 서서히 줄이시길 권합니다."],
+["Poor appetite · Doctor","You can offer him small portions of a variety of healthy foods without forcing him to eat.","억지로 먹이기보다는 다양한 건강식을 소량씩 제공해 보세요."],
+["Poor appetite · Doctor","I'd like to review him and measure his weight and height again in four weeks.","4주 후 다시 진료하고 체중과 키를 재보겠습니다."],
+
+["Epigastric pain · Doctor","Your barium meal test has shown an ulcer on the lesser curve of your stomach.","바륨 조영 검사에서 위 소만부에 궤양이 발견되었습니다."],
+["Epigastric pain · Doctor","An ulcer can have several causes, and in some cases it may be associated with a malignancy.","궤양에는 여러 원인이 있을 수 있으며, 일부 경우에는 악성 질환과 관련될 수 있습니다."],
+["Epigastric pain · Doctor","This finding does not necessarily mean that you have cancer.","이 소견이 반드시 암을 의미하는 것은 아닙니다."],
+["Epigastric pain · Doctor","There are also non-cancerous causes, such as a stomach ulcer or indigestion.","위궤양이나 소화불량처럼 암이 아닌 원인도 있습니다."],
+["Epigastric pain · Doctor","Have you experienced similar episodes of pain in the past?","과거에도 비슷한 통증을 경험하신 적이 있나요?"],
+["Epigastric pain · Doctor","Did you complete the full course of treatment prescribed at that time?","당시 처방받은 치료를 끝까지 받으셨나요?"],
+["Epigastric pain · Doctor","To find out exactly what is causing the ulcer, we need to arrange an urgent gastroscopy.","궤양의 정확한 원인을 확인하기 위해 신속하게 위내시경 검사를 받아야 합니다."],
+["Epigastric pain · Doctor","A thin, flexible tube with a small camera is passed through your mouth into your stomach.","작은 카메라가 달린 가늘고 유연한 관을 입을 통해 위까지 넣는 검사입니다."],
+["Epigastric pain · Doctor","This allows us to look directly at the lining of your stomach and, if necessary, take a small sample.","이를 통해 위 점막을 직접 관찰하고 필요한 경우 작은 조직 검체를 채취할 수 있습니다."],
+["Epigastric pain · Doctor","I understand that the procedure may sound unpleasant, but I'll explain each step and answer your questions.","검사가 불편하게 느껴질 수 있다는 점을 이해합니다. 각 단계를 설명하고 질문에 답해 드리겠습니다."],
+["Epigastric pain · Doctor","What would you most like to know about the possible causes of your pain?","통증의 가능한 원인에 대해 가장 알고 싶은 점은 무엇인가요?"],
+
+["Eczema · Doctor","Could you tell me what you would most like to know about your child's eczema?","아이의 습진에 대해 가장 알고 싶은 점이 무엇인지 말씀해 주시겠어요?"],
+["Eczema · Doctor","Eczema is a condition in which the skin becomes dry, sensitive and easily irritated.","습진은 피부가 건조하고 민감해져 쉽게 자극받는 질환입니다."],
+["Eczema · Doctor","It is often associated with an inherited tendency to have sensitive skin.","습진은 민감한 피부를 물려받는 유전적 소인과 관련되는 경우가 많습니다."],
+["Eczema · Doctor","There isn't a permanent cure, but the condition can usually be well controlled with appropriate care.","완치시키는 치료법은 없지만 적절히 관리하면 대개 잘 조절할 수 있습니다."],
+["Eczema · Doctor","Many children improve as they get older, and some eventually grow out of it.","많은 아이들이 나이가 들면서 호전되고, 일부는 결국 습진이 없어지기도 합니다."],
+["Eczema · Doctor","Food allergies can be associated with eczema in some children, but they are not the cause in every case.","일부 아이에서는 음식 알레르기가 습진과 관련될 수 있지만 모든 경우의 원인은 아닙니다."],
+["Eczema · Doctor","I wouldn't recommend removing foods from your child's diet unless there is a clear reason to do so.","명확한 이유가 없다면 아이의 식단에서 특정 음식을 제외하는 것은 권하지 않습니다."],
+["Eczema · Doctor","Try to avoid things that irritate the skin, such as harsh soaps and woollen clothing next to the skin.","강한 비누나 피부에 직접 닿는 모직 의류처럼 피부를 자극하는 것을 피하세요."],
+["Eczema · Doctor","Keep the skin moisturised and try to prevent your child from scratching or rubbing it.","피부에 보습제를 바르고 아이가 긁거나 문지르지 않도록 해주세요."],
+["Eczema · Doctor","I'll talk you through the options for managing the symptoms.","증상을 관리하는 방법을 차근차근 설명해 드리겠습니다."],
+
+["Asthma · Doctor","Could you tell me what you already know about asthma?","천식에 대해 이미 알고 계신 내용을 말씀해 주시겠어요?"],
+["Asthma · Doctor","Asthma is a condition in which the airways become inflamed and narrow, making it difficult to breathe.","천식은 기도에 염증이 생기고 좁아져 숨쉬기 어려워지는 질환입니다."],
+["Asthma · Doctor","It can be triggered by environmental factors such as dust, pollen, smoke or respiratory infections.","먼지, 꽃가루, 연기 또는 호흡기 감염과 같은 환경적 요인이 천식을 유발할 수 있습니다."],
+["Asthma · Doctor","There can also be an inherited predisposition to developing asthma.","천식이 발생하기 쉬운 유전적 소인도 있을 수 있습니다."],
+["Asthma · Doctor","Ventolin, also known as salbutamol, is a reliever inhaler that helps to open up the airways.","살부타몰이라고도 하는 벤톨린은 기도를 넓혀주는 증상 완화 흡입제입니다."],
+["Asthma · Doctor","It works by relaxing the muscles around the airways, making it easier to breathe.","기도 주변의 근육을 이완시켜 숨쉬기 쉽게 해줍니다."],
+["Asthma · Doctor","When used as prescribed, Ventolin is generally safe and effective.","처방대로 사용하면 벤톨린은 일반적으로 안전하고 효과적입니다."],
+["Asthma · Doctor","Some people may notice a temporary tremor or a faster heartbeat after using it.","사용 후 일시적으로 손이 떨리거나 심장박동이 빨라질 수 있습니다."],
+["Asthma · Doctor","You should use the inhaler as instructed, and I'll show you the correct technique.","안내받은 대로 흡입제를 사용하셔야 하며, 올바른 사용법을 보여드리겠습니다."],
+["Asthma · Doctor","The important thing is that asthma can usually be controlled with the right treatment.","중요한 점은 적절한 치료를 통해 천식을 대개 조절할 수 있다는 것입니다."],
+["Asthma · Doctor","Most people with asthma are able to lead active, normal lives.","천식 환자 대부분은 활동적이고 정상적인 생활을 할 수 있습니다."],
+["Asthma · Doctor","I understand that hearing about asthma attacks can be frightening, but we'll work together to manage your condition.","천식 발작에 대한 이야기를 들으면 무서울 수 있다는 점을 이해합니다. 함께 상태를 잘 관리해 나가겠습니다."],
+
+["Chickenpox · Doctor","The examination findings are consistent with chickenpox, also known as varicella.","진찰 소견은 수두, 즉 바리셀라에 부합합니다."],
+["Chickenpox · Doctor","Chickenpox is a viral infection that causes an itchy rash and sometimes a mild fever.","수두는 가려운 발진과 때로는 미열을 일으키는 바이러스 감염입니다."],
+["Chickenpox · Doctor","It is contagious and can spread easily to people who have not had chickenpox or been vaccinated.","전염성이 있어 수두를 앓은 적이 없거나 예방접종을 하지 않은 사람에게 쉽게 퍼질 수 있습니다."],
+["Chickenpox · Doctor","The illness can last for two to three weeks, although the spots usually form scabs after about a week.","질병은 2~3주간 지속될 수 있지만 발진은 보통 약 1주일 후 딱지가 생깁니다."],
+["Chickenpox · Doctor","Your daughter should stay off school until all the spots have formed scabs.","따님의 모든 발진에 딱지가 생길 때까지 학교에 가지 않아야 합니다."],
+["Chickenpox · Doctor","I understand you're worried about your ten-month-old son catching the infection.","생후 10개월 된 아들이 감염될까 봐 걱정되시는 점 이해합니다."],
+["Chickenpox · Doctor","Try to keep the spots cool and avoid scratching them, as this can lead to skin infections.","발진 부위를 시원하게 유지하고 긁지 않도록 해주세요. 긁으면 피부 감염이 생길 수 있습니다."],
+["Chickenpox · Doctor","Loose cotton clothing can help prevent further irritation.","헐렁한 면 소재 옷을 입히면 추가적인 피부 자극을 줄이는 데 도움이 됩니다."],
+["Chickenpox · Doctor","Calamine lotion may help soothe the itching.","칼라민 로션이 가려움증을 완화하는 데 도움이 될 수 있습니다."],
+["Chickenpox · Doctor","An antihistamine may also be appropriate to help relieve the itching.","가려움증 완화를 위해 항히스타민제가 적절할 수도 있습니다."],
+["Chickenpox · Doctor","Please bring her back for a review if she develops any new or unusual symptoms.","새롭거나 평소와 다른 증상이 나타나면 다시 데리고 오셔서 진료를 받으세요."],
+["Chickenpox · Doctor","Do you have any other questions about the infection or how to care for her at home?","감염이나 집에서 돌보는 방법에 대해 다른 질문이 있으신가요?"]
+];
+let idx=0, chosen=[], pool=[], attempts=0, correct=0, wrong=new Set(), solved=new Set(), hintShown=false;
+const $=id=>document.getElementById(id);
+const storeKey="oet-wordbox-v1";
+try{const saved=JSON.parse(localStorage.getItem(storeKey)||"{}");attempts=saved.attempts||0;correct=saved.correct||0;wrong=new Set(saved.wrong||[]);solved=new Set(saved.solved||[])}catch(e){}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify({attempts,correct,wrong:[...wrong],solved:[...solved]}))}catch(e){}}
+function wordsFor(i){return items[i][1].match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*|[.,!?;:]/g)||[]}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function eligible(){let cat=$("category").value,mode=$("mode").value;return items.map((x,i)=>i).filter(i=>(cat==="all"||items[i][0]===cat)&&(mode==="all"||(mode==="wrong"?wrong.has(i):!solved.has(i))))}
+function render(){
+let list=eligible();if(!list.length){$("catLabel").textContent="Completed";$("prompt").textContent="No sentences in this selection."; $("hint").textContent="Try another category or practice mode."; $("answer").innerHTML="";$("bank").innerHTML="";$("counter").textContent="—";$("progress").style.width="100%";$("feedback").className="feedback";$("translation").className="translation";return}
+if(!list.includes(idx))idx=list[0];
+const x=items[idx], ws=wordsFor(idx);chosen=[];pool=shuffle(ws.map((w,n)=>({w,n})));hintShown=false;
+$("catLabel").textContent=x[0];$("prompt").textContent=x[2];$("hint").textContent="한국어 뜻을 보고 영어 문장을 완성하세요.";
+$("counter").textContent=(list.indexOf(idx)+1)+" / "+list.length;
+$("score").textContent=`Correct: ${correct} · Attempts: ${attempts}`;
+$("progress").style.width=(list.filter(i=>solved.has(i)).length/list.length*100)+"%";
+$("feedback").className="feedback";$("feedback").textContent="";
+$("translation").className="translation";$("translation").textContent="";
+draw();
+}
+function draw(){
+$("answer").innerHTML="";$("bank").innerHTML="";
+chosen.forEach((o,k)=>{let b=document.createElement("button");b.className="word";b.textContent=o.w;b.title="Tap to remove";b.onclick=()=>{pool.push(o);chosen.splice(k,1);draw()};$("answer").appendChild(b)});
+pool.forEach((o,k)=>{let b=document.createElement("button");b.className="word";b.textContent=o.w;b.onclick=()=>{chosen.push(o);pool.splice(k,1);draw()};$("bank").appendChild(b)});
+$("check").disabled=pool.length>0;$("check").style.opacity=pool.length>0?".55":"1";
+}
+function check(){
+if(pool.length)return;attempts++;let target=wordsFor(idx).join(" "),given=chosen.map(o=>o.w).join(" ");
+if(target===given){correct++;solved.add(idx);wrong.delete(idx);$("feedback").className="feedback good";$("feedback").textContent="✓ Correct! Excellent. Now say the sentence aloud."; $("translation").textContent="English: "+items[idx][1];$("translation").className="translation show"}
+else{wrong.add(idx);$("feedback").className="feedback bad";$("feedback").textContent="Not quite. Try again, or reset the words and have another go.";$("translation").textContent="Correct answer: "+items[idx][1];$("translation").className="translation show"}
+save();$("score").textContent=`Correct: ${correct} · Attempts: ${attempts}`;
+}
+$("check").onclick=check;
+$("reset").onclick=()=>{chosen=[];pool=shuffle(wordsFor(idx).map((w,n)=>({w,n})));$("feedback").className="feedback";$("translation").className="translation";draw()};
+$("showHint").onclick=()=>{$("hint").textContent="First word: "+wordsFor(idx)[0];hintShown=true};
+$("next").onclick=()=>{let l=eligible();if(!l.length)return;let p=l.indexOf(idx);idx=l[(p+1)%l.length];render()};
+$("prev").onclick=()=>{let l=eligible();if(!l.length)return;let p=l.indexOf(idx);idx=l[(p-1+l.length)%l.length];render()};
+$("category").onchange=()=>{idx=0;render()};$("mode").onchange=()=>{idx=0;render()};
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch((err) => {
+      console.error("Offline setup failed:", err);
+    });
+  });
+}
+</script>
+\n</body></html>
