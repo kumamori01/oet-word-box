@@ -38,13 +38,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.pill{font-size:12px;background:#edf2ef;border-radius:99px;padding:6px 10px;color:#52645d}
 @media(max-width:420px){.prompt{font-size:19px}.card{padding:16px}.word{padding:10px 11px;font-size:15px}}
 </style>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="OET Word Box">
-<link rel="apple-touch-icon" href="./icon-192.png">
-\n</head>
+</head>
 <body>
 <header><div class="head"><div><h1>OET Word Box</h1><div class="sub">Medicine · Build the sentence, one word at a time</div></div><div style="font-size:25px">✦</div></div></header>
 <main>
@@ -54,7 +48,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 <option value="Opening">Opening</option><option value="Empathy">Empathy & reassurance</option>
 <option value="History">History taking</option><option value="Explanation">Explaining</option>
 <option value="Advice">Giving advice</option><option value="Closing">Closing</option><option value="Shingles · Doctor">Shingles · Doctor</option><option value="Poor appetite · Doctor">Poor appetite · Doctor</option><option value="Epigastric pain · Doctor">Epigastric pain · Doctor</option><option value="Eczema · Doctor">Eczema · Doctor</option><option value="Asthma · Doctor">Asthma · Doctor</option><option value="Chickenpox · Doctor">Chickenpox · Doctor</option>
-</select>
+<option value="Phrasebook · Opening">Phrasebook · Opening</option><option value="Phrasebook · Paediatrics">Phrasebook · Paediatrics</option><option value="Phrasebook · History">Phrasebook · History</option><option value="Phrasebook · Empathy">Phrasebook · Empathy</option><option value="Phrasebook · Summarising">Phrasebook · Summarising</option><option value="Phrasebook · Diagnosis & Tests">Phrasebook · Diagnosis & Tests</option><option value="Phrasebook · Difficult News">Phrasebook · Difficult News</option><option value="Phrasebook · Concerns">Phrasebook · Concerns</option><option value="Phrasebook · Treatment">Phrasebook · Treatment</option><option value="Phrasebook · Refusal & Boundaries">Phrasebook · Refusal & Boundaries</option><option value="Phrasebook · Follow-up">Phrasebook · Follow-up</option><option value="Phrasebook · Closing">Phrasebook · Closing</option><option value="Phrasebook · Conversation Skills">Phrasebook · Conversation Skills</option></select>
 <select id="mode" aria-label="Practice mode"><option value="all">All sentences</option><option value="wrong">Review mistakes</option><option value="unseen">Not yet correct</option></select>
 </div>
 <div class="stats"><span id="counter">1 / 30</span><span id="score">Correct: 0 · Attempts: 0</span></div>
@@ -204,6 +198,130 @@ const items = [
 ["Chickenpox · Doctor","An antihistamine may also be appropriate to help relieve the itching.","가려움증 완화를 위해 항히스타민제가 적절할 수도 있습니다."],
 ["Chickenpox · Doctor","Please bring her back for a review if she develops any new or unusual symptoms.","새롭거나 평소와 다른 증상이 나타나면 다시 데리고 오셔서 진료를 받으세요."],
 ["Chickenpox · Doctor","Do you have any other questions about the infection or how to care for her at home?","감염이나 집에서 돌보는 방법에 대해 다른 질문이 있으신가요?"]
+,
+["Phrasebook · Opening","Hello, I’m Dr Lee. It’s nice to meet you.","안녕하세요, 이 선생님입니다. 만나 뵙게 되어 반갑습니다."],
+["Phrasebook · Opening","Hello, my name is Dr Lee. I’ll be looking after you today.","안녕하세요, 저는 이 선생님입니다. 오늘 진료를 담당하겠습니다."],
+["Phrasebook · Opening","Hello, it’s nice to see you again. How have you been?","다시 뵙게 되어 반갑습니다. 그동안 어떻게 지내셨어요?"],
+["Phrasebook · Opening","I’m one of the doctors looking after you today.","오늘 환자분을 담당하는 의사 중 한 명입니다."],
+["Phrasebook · Opening","Could I just check your full name and date of birth?","성함과 생년월일을 확인해도 될까요?"],
+["Phrasebook · Opening","And you’re Matthew’s mother, is that right?","Matthew의 어머님이시죠?"],
+["Phrasebook · Opening","So, what brings you in today?","오늘 어떤 문제로 오셨나요?"],
+["Phrasebook · Opening","How are you feeling today?","오늘은 좀 어떠세요?"],
+["Phrasebook · Opening","First, I’d like to hear a little more about your symptoms.","먼저 증상에 대해 조금 더 듣고 싶습니다."],
+["Phrasebook · Opening","Then we can talk about what might be causing them and what we can do to help.","그런 다음 원인이 무엇인지, 어떻게 도와드릴 수 있는지 이야기하겠습니다."],
+["Phrasebook · Opening","Does that sound alright?","괜찮으실까요?"],
+["Phrasebook · Paediatrics","Could I just confirm how you’re related to your child?","아이와 어떤 관계이신지 확인해도 될까요?"],
+["Phrasebook · Paediatrics","I understand this is your first visit since your child was diagnosed with asthma in the emergency department.","응급실에서 아이가 천식 진단을 받은 후 첫 방문이시군요."],
+["Phrasebook · Paediatrics","Do you have any concerns about your child’s condition that you’d like to discuss today?","오늘 아이의 상태에 관해 특별히 걱정되는 점이 있으신가요?"],
+["Phrasebook · Paediatrics","Could you tell me a little more about what you’ve noticed?","관찰하신 점을 조금 더 말씀해 주시겠어요?"],
+["Phrasebook · Paediatrics","How has he been?","아이는 그동안 어떻게 지냈나요?"],
+["Phrasebook · Paediatrics","How have his symptoms been?","아이의 증상은 그동안 어땠나요?"],
+["Phrasebook · History","Could you tell me a bit more about your symptoms?","증상에 대해 조금 더 자세히 말씀해 주시겠어요?"],
+["Phrasebook · History","Could you describe what the problem has been like?","어떤 증상이었는지 설명해 주시겠어요?"],
+["Phrasebook · History","How would you describe the pain?","통증이 어떤 느낌인가요?"],
+["Phrasebook · History","When did it first start?","언제 처음 시작됐나요?"],
+["Phrasebook · History","Did it come on suddenly, or did it develop gradually?","갑자기 시작됐나요, 아니면 서서히 진행됐나요?"],
+["Phrasebook · History","Where exactly do you feel the pain?","정확히 어디가 아프세요?"],
+["Phrasebook · History","Does the pain spread anywhere else?","통증이 다른 부위로 퍼지나요?"],
+["Phrasebook · History","How long does it usually last?","보통 얼마나 지속되나요?"],
+["Phrasebook · History","How often does it happen?","얼마나 자주 발생하나요?"],
+["Phrasebook · History","Is there anything that makes it worse?","증상을 악화시키는 것이 있나요?"],
+["Phrasebook · History","Is there anything that makes it feel better?","증상을 완화시키는 것이 있나요?"],
+["Phrasebook · History","Does it get worse when you move around?","움직이면 더 심해지나요?"],
+["Phrasebook · History","Is it worse at any particular time of the day?","하루 중 특정 시간에 더 심한가요?"],
+["Phrasebook · History","Have you noticed any other symptoms?","다른 동반 증상도 있었나요?"],
+["Phrasebook · History","Have you noticed any changes recently?","최근 달라진 점이 있나요?"],
+["Phrasebook · History","Have you ever had anything like this before?","이전에 비슷한 증상을 겪은 적이 있나요?"],
+["Phrasebook · History","Have you had any treatment for this so far?","지금까지 치료를 받은 적이 있나요?"],
+["Phrasebook · History","Does anyone in your family have a similar condition?","가족 중 비슷한 질환이 있는 분이 있나요?"],
+["Phrasebook · History","Do you smoke, or have you smoked in the past?","현재 또는 과거에 흡연하셨나요?"],
+["Phrasebook · History","How much alcohol would you say you drink in a typical week?","보통 일주일에 술을 얼마나 드시나요?"],
+["Phrasebook · History","Could you tell me a little about your usual diet?","평소 식습관에 대해 말씀해 주시겠어요?"],
+["Phrasebook · Empathy","Thank you for telling me about that.","말씀해 주셔서 감사합니다."],
+["Phrasebook · Empathy","That sounds really difficult.","정말 힘드셨겠어요."],
+["Phrasebook · Empathy","I’m sorry to hear that you’ve been going through this.","그런 일을 겪고 계시다니 안타깝습니다."],
+["Phrasebook · Empathy","I can understand why you’re worried.","왜 걱정하시는지 이해합니다."],
+["Phrasebook · Empathy","It’s completely understandable to feel anxious about this.","이런 상황에서 불안하신 것은 당연합니다."],
+["Phrasebook · Empathy","It must be very worrying for you as a parent.","부모로서 많이 걱정되시겠어요."],
+["Phrasebook · Empathy","I can only imagine how difficult this must be for you.","얼마나 힘드실지 짐작만 할 수 있을 것 같습니다."],
+["Phrasebook · Summarising","Let me just make sure I’ve understood everything correctly.","제가 제대로 이해했는지 확인해 보겠습니다."],
+["Phrasebook · Summarising","So, if I’ve got this right, you’ve been experiencing these symptoms for a few weeks.","제가 이해한 바로는 몇 주 동안 이런 증상을 겪고 계신 거군요."],
+["Phrasebook · Summarising","Is that correct?","제가 이해한 것이 맞나요?"],
+["Phrasebook · Summarising","Is there anything I’ve missed or anything you’d like to add?","제가 놓친 부분이나 추가하고 싶은 내용이 있나요?"],
+["Phrasebook · Summarising","Thank you. Now that I have a better understanding of your symptoms, I’d like to talk about what might be causing them.","감사합니다. 증상을 더 잘 이해했으니 이제 원인에 관해 이야기하겠습니다."],
+["Phrasebook · Summarising","I’ve finished reviewing your results, and I’d like to explain what they show.","검사 결과를 검토했고, 그 내용을 설명드리겠습니다."],
+["Phrasebook · Summarising","I’ll explain the main points first, and then we can go through any questions you may have.","먼저 핵심 내용을 설명하고, 그다음 궁금한 점을 함께 살펴보겠습니다."],
+["Phrasebook · Diagnosis & Tests","Based on what you’ve told me and your examination, one possibility is this condition.","말씀하신 증상과 진찰 결과를 바탕으로 이 질환의 가능성을 생각하고 있습니다."],
+["Phrasebook · Diagnosis & Tests","The most likely explanation for your symptoms is this condition.","증상을 가장 잘 설명하는 원인은 이 질환입니다."],
+["Phrasebook · Diagnosis & Tests","At this stage, we can’t be completely sure, so we’ll need to do some tests to confirm it.","현재로서는 확실하지 않아 검사를 통해 확인해야 합니다."],
+["Phrasebook · Diagnosis & Tests","I’d like to arrange a test to help us find out what’s causing your symptoms.","증상의 원인을 확인하기 위해 검사를 진행하고 싶습니다."],
+["Phrasebook · Diagnosis & Tests","This test will help us check whether this condition is present.","이 검사는 해당 질환이 있는지 확인하는 데 도움이 됩니다."],
+["Phrasebook · Diagnosis & Tests","What have you been told about this condition so far?","이 질환에 대해 지금까지 어떤 설명을 들으셨나요?"],
+["Phrasebook · Diagnosis & Tests","Would you like me to go over any part of that again?","다시 설명해 드렸으면 하는 부분이 있나요?"],
+["Phrasebook · Diagnosis & Tests","I suspect that this may be the cause.","이것이 원인일 가능성이 있다고 생각합니다."],
+["Phrasebook · Diagnosis & Tests","I’m concerned that there may be an underlying problem.","기저에 다른 문제가 있을 가능성이 걱정됩니다."],
+["Phrasebook · Difficult News","I’m afraid the results aren’t quite what we were hoping for.","안타깝게도 결과가 기대했던 것과는 조금 다릅니다."],
+["Phrasebook · Difficult News","I’m sorry to say that the results show something that needs further investigation.","추가 검사가 필요한 소견이 확인되어 안타깝게 생각합니다."],
+["Phrasebook · Difficult News","The results suggest that you may have this condition, but we need further tests to be sure.","검사 결과 이 질환의 가능성이 있지만 확실히 하려면 추가 검사가 필요합니다."],
+["Phrasebook · Difficult News","I realise this may come as a shock, and I’m sorry this is difficult news to hear.","충격으로 느껴질 수 있고 받아들이기 힘든 소식이라는 점을 알고 있습니다."],
+["Phrasebook · Difficult News","Please take your time. I’m here to answer any questions you may have.","천천히 생각하셔도 됩니다. 질문에 답해 드리겠습니다."],
+["Phrasebook · Difficult News","I wouldn’t want to jump to conclusions before we have all the results.","모든 결과가 나오기 전에 성급하게 결론을 내리고 싶지는 않습니다."],
+["Phrasebook · Difficult News","The risk appears to be low, but we can’t rule it out completely at this stage.","위험은 낮아 보이지만 현 단계에서 완전히 배제할 수는 없습니다."],
+["Phrasebook · Difficult News","I can’t give you a definite answer just yet, but I’ll explain what we know so far.","아직 확답을 드릴 수는 없지만 현재까지 확인된 내용을 설명드리겠습니다."],
+["Phrasebook · Difficult News","The good news is that finding this early gives us more options for treatment.","조기에 발견하면 치료 선택지가 더 많다는 점은 좋은 소식입니다."],
+["Phrasebook · Concerns","I can see why that would be concerning for you.","왜 걱정되는지 이해합니다."],
+["Phrasebook · Concerns","I understand you’re not sure whether this test is really necessary.","이 검사가 정말 필요한지 확신이 서지 않으시는군요."],
+["Phrasebook · Concerns","It sounds like you’re worried the treatment might not work.","치료가 효과가 없을까 봐 걱정하시는 것 같습니다."],
+["Phrasebook · Concerns","I understand you’re concerned that the symptoms might come back.","증상이 재발할까 봐 걱정하시는군요."],
+["Phrasebook · Concerns","I appreciate that this can be confusing. Let me explain it another way.","혼란스러우실 수 있다는 점을 이해합니다. 다른 방식으로 설명해 드리겠습니다."],
+["Phrasebook · Concerns","Let me reassure you that we’ll monitor your condition closely.","상태를 면밀히 관찰할 테니 안심하셔도 됩니다."],
+["Phrasebook · Concerns","We’ll work together to manage this and make sure you get the support you need.","함께 관리하면서 필요한 지원을 받으실 수 있도록 하겠습니다."],
+["Phrasebook · Treatment","There are a few options we could consider.","고려할 수 있는 방법이 몇 가지 있습니다."],
+["Phrasebook · Treatment","The first option is this. Another option would be this.","첫 번째 방법은 이것이고, 다른 방법도 있습니다."],
+["Phrasebook · Treatment","Given your situation, I’d recommend this treatment because it is likely to help.","현재 상황을 고려하면 도움이 될 것으로 보여 이 치료를 권합니다."],
+["Phrasebook · Treatment","I would strongly recommend that you follow this advice.","이 조언을 따르시기를 강력히 권합니다."],
+["Phrasebook · Treatment","The main benefit of this treatment is that it can help relieve your symptoms.","이 치료의 주된 장점은 증상 완화에 도움이 된다는 점입니다."],
+["Phrasebook · Treatment","Like all medicines, this medication can cause side effects.","모든 약과 마찬가지로 이 약도 부작용이 있을 수 있습니다."],
+["Phrasebook · Treatment","In your case, I believe the benefits are likely to outweigh the risks.","환자분의 경우 이점이 위험보다 클 것으로 생각합니다."],
+["Phrasebook · Treatment","How do you feel about that option?","그 방법에 대해 어떻게 생각하세요?"],
+["Phrasebook · Treatment","Do you have a preference, or is there anything you’re particularly concerned about?","선호하는 방법이 있거나 특히 걱정되는 점이 있나요?"],
+["Phrasebook · Treatment","Making some changes to your diet, getting regular exercise and stopping smoking could all help.","식습관 개선, 규칙적인 운동, 금연이 모두 도움이 될 수 있습니다."],
+["Phrasebook · Treatment","I know reducing stress can be difficult, but even small changes may help.","스트레스 관리가 쉽지 않다는 것을 알지만 작은 변화도 도움이 될 수 있습니다."],
+["Phrasebook · Refusal & Boundaries","I understand that this is your decision, and I respect that.","환자분의 결정이며 존중합니다."],
+["Phrasebook · Refusal & Boundaries","However, I would still recommend this treatment because it may prevent complications.","다만 합병증을 예방할 수 있기 때문에 이 치료를 권하고 싶습니다."],
+["Phrasebook · Refusal & Boundaries","I can’t make the decision for you, but I want to make sure you have all the information you need.","제가 대신 결정할 수는 없지만 충분한 정보를 드리고 싶습니다."],
+["Phrasebook · Refusal & Boundaries","Whatever you decide, I’ll continue to support you.","어떤 결정을 하시더라도 계속 도와드리겠습니다."],
+["Phrasebook · Refusal & Boundaries","If you’re not comfortable with this option, we can discuss some alternatives.","이 방법이 부담스러우시다면 다른 대안을 논의할 수 있습니다."],
+["Phrasebook · Refusal & Boundaries","I’m afraid I can’t prescribe medication without assessing the patient myself.","환자를 직접 평가하지 않고 약을 처방하기는 어렵습니다."],
+["Phrasebook · Refusal & Boundaries","I’m sorry, but I can’t provide a medical certificate stating something that isn’t medically accurate.","의학적으로 사실이 아닌 내용을 기재한 진단서를 발급할 수는 없습니다."],
+["Phrasebook · Refusal & Boundaries","What I can do is assess your condition properly and provide an accurate medical certificate if it’s appropriate.","대신 상태를 정확히 평가하고 적절한 경우 사실에 근거한 진단서를 발급할 수 있습니다."],
+["Phrasebook · Refusal & Boundaries","Based on what we know so far, I don’t think that test is necessary at this stage. Let me explain why.","현재까지의 정보를 보면 지금 단계에서 그 검사는 필요하지 않다고 생각합니다. 이유를 설명드리겠습니다."],
+["Phrasebook · Refusal & Boundaries","Your medical information is confidential and will only be shared when appropriate and in accordance with the relevant rules.","의료정보는 비밀이 보장되며 관련 규정에 따라 필요한 경우에만 공유됩니다."],
+["Phrasebook · Follow-up","I’d like to arrange a blood test today to help us check for this condition.","오늘 이 질환 여부를 확인하기 위해 혈액검사를 진행하고 싶습니다."],
+["Phrasebook · Follow-up","Once we have the results, we’ll discuss them with you and decide on the next steps.","결과가 나오면 함께 확인하고 다음 단계를 결정하겠습니다."],
+["Phrasebook · Follow-up","We’ll contact you as soon as the results are available.","결과가 나오는 대로 연락드리겠습니다."],
+["Phrasebook · Follow-up","I’d like to refer you to a specialist who can assess this in more detail.","더 자세히 평가할 수 있는 전문의에게 의뢰하고 싶습니다."],
+["Phrasebook · Follow-up","It may be helpful to speak with a counsellor. Would you be comfortable with that?","상담사와 이야기해 보는 것이 도움이 될 수 있습니다. 괜찮으실까요?"],
+["Phrasebook · Follow-up","We can also look at your general health and lifestyle to see what other support might help.","전반적인 건강과 생활습관을 살펴보고 어떤 지원이 더 필요한지 확인할 수 있습니다."],
+["Phrasebook · Follow-up","I’ll give you an information leaflet to take home.","집에 가져가실 수 있도록 안내문을 드리겠습니다."],
+["Phrasebook · Follow-up","I’d like to see you again in two weeks to check how you’re getting on.","경과를 확인하기 위해 2주 후 다시 뵙고 싶습니다."],
+["Phrasebook · Follow-up","If your symptoms get worse or you have any concerns, please contact us sooner.","증상이 악화되거나 걱정되는 점이 있으면 더 일찍 연락해 주세요."],
+["Phrasebook · Follow-up","If you develop any warning symptoms, please seek urgent medical attention.","위험 증상이 생기면 즉시 응급 진료를 받으세요."],
+["Phrasebook · Follow-up","If the symptoms come back, please come back and see us so we can reassess you.","증상이 재발하면 다시 오셔서 재평가를 받으세요."],
+["Phrasebook · Closing","Is there anything else you’d like to ask me?","그 밖에 질문이 있으신가요?"],
+["Phrasebook · Closing","Is there anything else you’re worried about?","그 밖에 걱정되는 점이 있나요?"],
+["Phrasebook · Closing","Just to recap, we’re going to arrange some tests and then I’ll contact you with the results.","정리하면, 검사를 진행하고 결과가 나오면 제가 연락드리겠습니다."],
+["Phrasebook · Closing","Does that plan sound okay to you?","이 계획에 동의하시나요?"],
+["Phrasebook · Closing","Thank you for coming in today. I hope you feel better soon.","오늘 와 주셔서 감사합니다. 곧 좋아지시길 바랍니다."],
+["Phrasebook · Closing","I’ll see you again in two weeks. Take care until then.","2주 후에 다시 뵙겠습니다. 그때까지 건강히 지내세요."],
+["Phrasebook · Conversation Skills","Let me just think about the best way to explain this.","가장 잘 설명할 방법을 잠시 생각해 보겠습니다."],
+["Phrasebook · Conversation Skills","Sorry, I didn’t quite catch that. Could you say it again?","죄송하지만 잘 듣지 못했습니다. 다시 말씀해 주시겠어요?"],
+["Phrasebook · Conversation Skills","When you say that, do you mean this?","그렇게 말씀하셨는데, 이런 뜻인가요?"],
+["Phrasebook · Conversation Skills","So what you’re saying is that you’ve been feeling unwell for several days. Is that right?","말씀하신 것은 며칠 동안 몸이 좋지 않았다는 뜻이군요. 맞나요?"],
+["Phrasebook · Conversation Skills","That’s helpful to know. I’d also like to ask you about your medication.","말씀해 주셔서 도움이 됩니다. 복용 중인 약에 대해서도 여쭤보겠습니다."],
+["Phrasebook · Conversation Skills","That’s a really good question.","정말 좋은 질문입니다."],
+["Phrasebook · Conversation Skills","You’ve done really well so far.","지금까지 정말 잘해 오셨습니다."],
+["Phrasebook · Conversation Skills","Could you tell me a little more about that?","그 부분을 조금 더 말씀해 주시겠어요?"]
 ];
 let idx=0, chosen=[], pool=[], attempts=0, correct=0, wrong=new Set(), solved=new Set(), hintShown=false;
 const $=id=>document.getElementById(id);
@@ -245,14 +363,4 @@ $("prev").onclick=()=>{let l=eligible();if(!l.length)return;let p=l.indexOf(idx)
 $("category").onchange=()=>{idx=0;render()};$("mode").onchange=()=>{idx=0;render()};
 render();
 </script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js").catch((err) => {
-      console.error("Offline setup failed:", err);
-    });
-  });
-}
-</script>
-\n</body></html>
+</body></html>
